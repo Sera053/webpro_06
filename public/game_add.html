@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ゲームを追加する</title>
+</head>
+<body>
+  <h2>ゲームを追加する</h2>
+  <form action="/game_add">
+    <p>
+      <label for="id">ID</label>
+      <input type="number" name="id" id="id" required>
+    </p>
+    <p>
+      <label for="title">タイトル</label>
+      <input type="text" name="title" id="title" required>
+    </p>
+    <p>
+      <label for="genre">ジャンル</label>
+      <input type="text" name="genre" id="genre" required>
+    </p>
+    <p>
+      <label for="year">発売年</label>
+      <input type="number" name="year" id="year" min="1970" max="2100" required>
+    </p>
+    <input type="submit" value="登録">
+  </form>
+  <p><a href="/game">一覧へ戻る</a></p>
+</body>
+</html>

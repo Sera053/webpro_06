@@ -36,6 +36,33 @@ app.get("/keiyo_add", (req, res) => {
   res.render('db2', { data: station });
 });
 
+// ===== 第8回 やってみよう(2)(3)：自分の好きなデータ（ゲーム）=====
+let game = [
+  { id:1, title:"マインクラフト", genre:"サンドボックス", year:2011 },
+  { id:2, title:"スプラトゥーン3", genre:"シューティング", year:2022 },
+  { id:3, title:"ポケットモンスター スカーレット", genre:"RPG", year:2022 },
+  { id:4, title:"マリオカート8 デラックス", genre:"レース", year:2017 },
+  { id:5, title:"テトリス99", genre:"パズル", year:2019 },
+];
+
+// (2) 一覧表示
+app.get("/game", (req, res) => {
+  res.render('game', { data: game });
+});
+
+// (3) データの追加
+app.get("/game_add", (req, res) => {
+  // フォームから届く値はすべて文字列なので，数値の項目は Number() で数値に変換する
+  let id = Number( req.query.id );
+  let title = req.query.title;
+  let genre = req.query.genre;
+  let year = Number( req.query.year );
+  let newdata = { id: id, title: title, genre: genre, year: year };
+  game.push( newdata );
+  // 追加したゲームがすぐ確認できるよう，一覧ページを表示する
+  res.render('game', { data: game });
+});
+
 app.get("/hello1", (req, res) => {
   const message1 = "Hello world";
   const message2 = "Bon jour";
