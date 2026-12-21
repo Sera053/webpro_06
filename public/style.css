@@ -1,0 +1,30 @@
+/* 3つのシステムで共通のデザイン */
+body {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px;
+  color: #222;
+  background: #f7f7f5;
+}
+h1 { font-size: 1.6em; }
+h2 { font-size: 1.3em; border-left: 6px solid #3a7bd5; padding-left: 8px; }
+a { color: #1d5fbf; }
+table { border-collapse: collapse; width: 100%; background: #fff; margin: 12px 0; }
+th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; }
+th { background: #e8eef8; }
+.menu { margin: 12px 0; }
+.menu a { display: inline-block; margin-right: 12px; }
+.button {
+  display: inline-block; padding: 6px 14px; border-radius: 4px;
+  background: #3a7bd5; color: #fff; text-decoration: none; border: none;
+  font-size: 1em; cursor: pointer;
+}
+.button.danger { background: #d9534f; }
+.button.gray { background: #888; }
+form p { margin: 10px 0; }
+.title { display: inline-block; width: 8em; }
+input[type="text"], input[type="number"], input[type="date"], textarea { padding: 4px; font-size: 1em; }
+input[type="text"] { width: 22em; }
+textarea { width: 100%; font-family: inherit; }
+.done { color: #888; }

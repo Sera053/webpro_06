@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.title %></title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <div class="menu"><a href="/">トップ</a></div>
+  <h2><%= data.title %>の詳細</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>書名</td><td><%= data.title %></td></tr>
+    <tr><td>著者</td><td><%= data.author %></td></tr>
+    <tr><td>ページ数</td><td><%= data.pages %></td></tr>
+    <tr><td>読書状況</td><td><%= data.status %></td></tr>
+    <tr><td>感想メモ</td><td><%= data.memo %></td></tr>
+  </table>
+  <a class="button" href="/book/edit/<%= id %>">編集</a>
+  <a class="button danger" href="/book/delete/<%= id %>">削除</a>
+  <a class="button gray" href="/book">一覧に戻る</a>
+</body>
+</html>

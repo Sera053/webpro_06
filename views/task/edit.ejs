@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.title %>の編集</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <div class="menu"><a href="/">トップ</a></div>
+  <h2><%= data.title %>の編集</h2>
+  <form action="/task/update/<%= id %>" method="POST">
+    <p><label class="title">ID</label><%= data.id %></p>
+    <p><label class="title" for="subject">科目名</label>
+       <input type="text" name="subject" id="subject" value="<%= data.subject %>" required></p>
+    <p><label class="title" for="title">課題の内容</label>
+       <input type="text" name="title" id="title" value="<%= data.title %>" required></p>
+    <p><label class="title" for="deadline">締め切り</label>
+       <input type="date" name="deadline" id="deadline" value="<%= data.deadline %>" required></p>
+    <p><span class="title">状態</span>
+      <% for( let s of ['未提出', '提出済み'] ) { %>
+        <input type="radio" name="done" id="done_<%= s %>" value="<%= s %>" <%= data.done == s ? 'checked' : '' %> required>
+        <label for="done_<%= s %>"><%= s %></label>
+      <% } %>
+    </p>
+    <input class="button" type="submit" value="更新">
+    <a class="button gray" href="/task/<%= id %>">キャンセル</a>
+  </form>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>本の新規登録</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <div class="menu"><a href="/">トップ</a></div>
+  <h2>本の新規登録</h2>
+  <form action="/book" method="POST">
+    <p><label class="title" for="title">書名</label>
+       <input type="text" name="title" id="title" required></p>
+    <p><label class="title" for="author">著者</label>
+       <input type="text" name="author" id="author" required></p>
+    <p><label class="title" for="pages">ページ数</label>
+       <input type="number" name="pages" id="pages" min="1" required></p>
+    <p><span class="title">読書状況</span>
+      <input type="radio" name="status" id="status1" value="未読" required><label for="status1">未読</label>
+      <input type="radio" name="status" id="status2" value="読書中"><label for="status2">読書中</label>
+      <input type="radio" name="status" id="status3" value="読了"><label for="status3">読了</label>
+    </p>
+    <p><label for="memo">感想メモ</label><br>
+       <textarea name="memo" id="memo" rows="4"></textarea></p>
+    <input class="button" type="submit" value="登録">
+    <a class="button gray" href="/book">キャンセル</a>
+  </form>
+</body>
+</html>

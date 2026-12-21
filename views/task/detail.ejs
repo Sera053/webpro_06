@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.title %></title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <div class="menu"><a href="/">トップ</a></div>
+  <h2><%= data.title %>の詳細</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>科目名</td><td><%= data.subject %></td></tr>
+    <tr><td>課題の内容</td><td><%= data.title %></td></tr>
+    <tr><td>締め切り</td><td><%= data.deadline %></td></tr>
+    <tr><td>状態</td><td><%= data.done %></td></tr>
+  </table>
+  <a class="button" href="/task/edit/<%= id %>">編集</a>
+  <a class="button danger" href="/task/delete/<%= id %>">削除</a>
+  <a class="button gray" href="/task">一覧に戻る</a>
+</body>
+</html>

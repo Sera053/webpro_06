@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.title %>の編集</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <div class="menu"><a href="/">トップ</a></div>
+  <h2><%= data.title %>の編集</h2>
+  <form action="/game/update/<%= id %>" method="POST">
+    <p><label class="title">ID</label><%= data.id %></p>
+    <p><label class="title" for="title">タイトル</label>
+       <input type="text" name="title" id="title" value="<%= data.title %>" required></p>
+    <p><label class="title" for="genre">ジャンル</label>
+       <input type="text" name="genre" id="genre" value="<%= data.genre %>" required></p>
+    <p><label class="title" for="platform">機種</label>
+       <input type="text" name="platform" id="platform" value="<%= data.platform %>" required></p>
+    <p><label class="title" for="year">発売年</label>
+       <input type="number" name="year" id="year" value="<%= data.year %>" min="1970" max="2100" required></p>
+    <p><span class="title">評価</span>
+      <% for( let i = 1; i <= 5; i++ ) { %>
+        <input type="radio" name="rating" id="rating<%= i %>" value="<%= i %>" <%= data.rating == i ? 'checked' : '' %> required>
+        <label for="rating<%= i %>"><%= i %></label>
+      <% } %>
+    </p>
+    <input class="button" type="submit" value="更新">
+    <a class="button gray" href="/game/<%= id %>">キャンセル</a>
+  </form>
+</body>
+</html>

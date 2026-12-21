@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>課題の新規登録</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <div class="menu"><a href="/">トップ</a></div>
+  <h2>課題の新規登録</h2>
+  <form action="/task" method="POST">
+    <p><label class="title" for="subject">科目名</label>
+       <input type="text" name="subject" id="subject" required></p>
+    <p><label class="title" for="title">課題の内容</label>
+       <input type="text" name="title" id="title" required></p>
+    <p><label class="title" for="deadline">締め切り</label>
+       <input type="date" name="deadline" id="deadline" required></p>
+    <p><span class="title">状態</span>
+      <input type="radio" name="done" id="done1" value="未提出" checked required><label for="done1">未提出</label>
+      <input type="radio" name="done" id="done2" value="提出済み"><label for="done2">提出済み</label>
+    </p>
+    <input class="button" type="submit" value="登録">
+    <a class="button gray" href="/task">キャンセル</a>
+  </form>
+</body>
+</html>

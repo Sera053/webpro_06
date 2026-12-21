@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>課題管理</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <div class="menu"><a href="/">トップ</a></div>
+  <h2>課題管理</h2>
+  <table>
+    <tr><th>ID</th><th>課題の内容</th><th>科目名</th><th>締め切り</th><th>状態</th></tr>
+    <% let number = 0 %>
+    <% for( let row of data ) { %>
+    <tr class="<%= row.done == '提出済み' ? 'done' : '' %>">
+      <td><%= row.id %></td>
+      <td><a href="/task/<%= number %>"><%= row.title %></a></td>
+      <td><%= row.subject %></td>
+      <td><%= row.deadline %></td>
+      <td><%= row.done %></td>
+    </tr>
+    <% number += 1 %>
+    <% } %>
+  </table>
+  <p>全 <%= data.length %> 件</p>
+  <a class="button" href="/task/create">追加</a>
+</body>
+</html>
