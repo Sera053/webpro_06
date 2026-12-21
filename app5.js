@@ -63,6 +63,56 @@ app.get("/game_add", (req, res) => {
   res.render('game', { data: game });
 });
 
+// ===== 第9回：一覧表示と詳細表示 =====
+let station2 = [
+  { id:1, code:"JE01", name:"東京駅", change:"総武本線，中央線，etc", passengers:403831, distance:0 },
+  { id:2, code:"JE02", name:"八丁堀駅", change:"日比谷線", passengers:31071, distance:1.2 },
+  { id:3, code:"JE05", name:"新木場駅", change:"有楽町線，りんかい線", passengers:67206, distance:7.4 },
+  { id:4, code:"JE07", name:"舞浜駅", change:"舞浜リゾートライン", passengers:76156,distance:12.7 },
+  { id:5, code:"JE12", name:"新習志野駅", change:"", passengers:11655, distance:28.3 },
+  { id:6, code:"JE17", name:"千葉みなと駅", change:"千葉都市モノレール", passengers:16602, distance:39.0 },
+  { id:7, code:"JE18", name:"蘇我駅", change:"内房線，外房線", passengers:31328, distance:43.0 },
+];
+
+// 一覧表示
+app.get("/keiyo2", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  res.render('keiyo2', {data: station2} );
+});
+
+// 一覧の「追加」リンク（/keiyo2/create）から登録フォームへ移動する
+// ※ /keiyo2/:number より前に書かないと，"create" が番号として扱われてしまう
+app.get("/keiyo2/create", (req, res) => {
+  res.redirect('/public/keiyo2_add.html');
+});
+
+// 詳細表示（/keiyo2/0 なら配列の0番目＝東京駅）
+app.get("/keiyo2/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = station2[ number ];
+  res.render('keiyo2_detail', {id: number, data: detail} );
+});
+
+// やってみよう(3)：station2 へのデータ追加（第8回の応用．項目が増えている）
+app.get("/keiyo2_add", (req, res) => {
+  // id は自動で決める（今ある一番大きい id ＋ 1）
+  let maxId = 0;
+  for( let row of station2 ) {
+    if( row.id > maxId ) maxId = row.id;
+  }
+  const newdata = {
+    id: maxId + 1,
+    code: req.query.code,
+    name: req.query.name,
+    change: req.query.change,
+    passengers: Number( req.query.passengers ),   // 数値の項目は Number() で変換
+    distance: Number( req.query.distance ),
+  };
+  station2.push( newdata );
+  res.render('keiyo2', {data: station2} );
+});
+
 app.get("/hello1", (req, res) => {
   const message1 = "Hello world";
   const message2 = "Bon jour";
