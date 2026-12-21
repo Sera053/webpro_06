@@ -4,6 +4,8 @@ const app = express();
 
 app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
+// 第10回：POST で送られたフォームの値を req.body で受け取れるようにする
+app.use(express.urlencoded({ extended: true }));
 
 // ===== 第8回：データの一覧表示と追加 =====
 // 本来はDBに置くデータを，授業では変数（配列）に置く
@@ -80,18 +82,82 @@ app.get("/keiyo2", (req, res) => {
   res.render('keiyo2', {data: station2} );
 });
 
-// 一覧の「追加」リンク（/keiyo2/create）から登録フォームへ移動する
+// ===== 第10回：REST による CRUD =====
+// 番号（配列の何番目か）が正しいか確かめる関数
+// 正しければ true，存在しない番号なら false を返す
+function isValidNumber( number ) {
+  const n = Number( number );
+  return Number.isInteger( n ) && n >= 0 && n < station2.length;
+}
+
+// Create（新規登録フォームへ）
 // ※ /keiyo2/:number より前に書かないと，"create" が番号として扱われてしまう
 app.get("/keiyo2/create", (req, res) => {
-  res.redirect('/public/keiyo2_add.html');
+  res.redirect('/public/keiyo2_new.html');
 });
 
-// 詳細表示（/keiyo2/0 なら配列の0番目＝東京駅）
+// Read（詳細表示．/keiyo2/0 なら配列の0番目＝東京駅）
 app.get("/keiyo2/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
+  if( !isValidNumber( number ) ) {
+    return res.status(404).send('その駅は見つかりません．<a href="/keiyo2">駅一覧に戻る</a>');
+  }
   const detail = station2[ number ];
   res.render('keiyo2_detail', {id: number, data: detail} );
+});
+
+// Delete（削除して一覧へ戻る）
+app.get("/keiyo2/delete/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  if( isValidNumber( number ) ) {
+    station2.splice( number, 1 );   // number 番目から1個取り除く
+  }
+  res.redirect('/keiyo2');
+});
+
+// Create（登録処理．フォームから POST で送られてくる）
+app.post("/keiyo2", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  // スライドの station2.length + 1 だと，削除した後に id が重複するので，一番大きい id ＋ 1 にする
+  let maxId = 0;
+  for( let row of station2 ) {
+    if( row.id > maxId ) maxId = row.id;
+  }
+  station2.push({
+    id: maxId + 1,
+    code: req.body.code,
+    name: req.body.name,
+    change: req.body.change,
+    passengers: Number( req.body.passengers ),
+    distance: Number( req.body.distance ),
+  });
+  console.log( station2 );
+  res.render('keiyo2', {data: station2} );
+});
+
+// Edit（編集フォームを表示）
+app.get("/keiyo2/edit/:number", (req, res) => {
+  const number = req.params.number;
+  if( !isValidNumber( number ) ) {
+    return res.status(404).send('その駅は見つかりません．<a href="/keiyo2">駅一覧に戻る</a>');
+  }
+  res.render('keiyo2_edit', {id: number, data: station2[ number ]} );
+});
+
+// Update（更新処理して一覧へ戻る）
+app.post("/keiyo2/update/:number", (req, res) => {
+  const number = req.params.number;
+  if( isValidNumber( number ) ) {
+    station2[number].code = req.body.code;
+    station2[number].name = req.body.name;
+    station2[number].change = req.body.change;
+    station2[number].passengers = Number( req.body.passengers );
+    station2[number].distance = Number( req.body.distance );
+    console.log( station2 );
+  }
+  res.redirect('/keiyo2');
 });
 
 // やってみよう(3)：station2 へのデータ追加（第8回の応用．項目が増えている）
