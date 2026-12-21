@@ -1,21 +1,20 @@
-# 第12回 クライアントサイドJSとRest API
+# 第12回 クライアントサイドJSと Rest API
 
-## 通信を確認するプログラム（app8.js と rest.html）
+## 通信の確認（app8.js と rest.html）
 
-`node app8.js` で起動し，http://localhost:8080/public/rest.html の5つのボタンを順にクリックした．
+`node app8.js` で起動し，http://localhost:8080/public/rest.html の各ボタンをクリックした．
 
-| ボタン | メソッド | リソース名 | ターミナルの表示 | ブラウザのコンソール | URL欄 |
-|-|-|-|-|-|-|
-| 一覧取得 | GET | `/BBS` | `GET /BBS` | `{test: GET /BBS}` | `/bbs/get/` |
-| 新規投稿 | POST | `/BBS` | `POST /BBS` | `{test: POST /BBS}` | `/bbs/post/` |
-| 詳細取得 | GET | `/BBS/1` | `GET /BBS/1` | `{test: GET /BBS/1}` | `/bbs/get/1` |
-| 更新 | PUT | `/BBS/1` | `PUT /BBS/1` | `{test: PUT /BBS/1}` | `/bbs/put/1` |
-| 削除 | DELETE | `/BBS/1` | `DELETE /BBS/1` | `{test: DELETE /BBS/1}` | `/bbs/delete/1` |
+| ボタン | ブラウザが送ったリクエスト | ターミナルの表示 | ブラウザのコンソール | URL欄 |
+|-|-|-|-|-|
+| 一覧取得 | GET /BBS | `GET /BBS` | `{test: "GET /BBS"}` | /bbs/get/ |
+| 新規投稿 | POST /BBS | `POST /BBS` | `{test: "POST /BBS"}` | /bbs/post/ |
+| 詳細取得 | GET /BBS/1 | `GET /BBS/1` | `{test: "GET /BBS/1"}` | /bbs/get/1 |
+| 更新 | PUT /BBS/1 | `PUT /BBS/1` | `{test: "PUT /BBS/1"}` | /bbs/put/1 |
+| 削除 | DELETE /BBS/1 | `DELETE /BBS/1` | `{test: "DELETE /BBS/1"}` | /bbs/delete/1 |
 
-分かったこと：
-- 同じ `/BBS/1` でも，メソッド（GET / PUT / DELETE）が違うとサーバ側で別の処理が動く．
-- サーバは HTML ではなく **JSON** を返している．
-- ボタンを押してもページは切り替わらない（ページ遷移がない＝SPA）が，`pushState` によって URL 欄だけが書き換わっている．
+- どのボタンを押しても**ページは切り替わらず**，データ（JSON）だけがやり取りされた（SPA の動き）．
+- 同じ `/BBS/1` でも，メソッド（GET / PUT / DELETE）によってサーバ側で別の処理が動いた．
+- ボタンを押すと URL 欄が書き換わった．rest.js の中で `window.history.pushState` を使っているためである．
 
 ## やってみよう(1) WebブラウザのURLを書き換える
 
@@ -29,15 +28,22 @@ window.history.pushState( null, '3番目のページ', '/bbs/get/3' );
 
 | 操作 | URL欄 |
 |-|-|
-| 1行目を実行 | `/bbs/get/1` |
-| 2行目を実行 | `/bbs/get/2` |
-| 3行目を実行 | `/bbs/get/3` |
-| 戻るボタン | `/bbs/get/2` |
-| もう一度戻るボタン | `/bbs/get/1` |
+| 1行目を実行 | /bbs/get/1 |
+| 2行目を実行 | /bbs/get/2 |
+| 3行目を実行 | /bbs/get/3 |
+| 戻るボタン | /bbs/get/2 |
+| 戻るボタン | /bbs/get/1 |
 
-- ページの中身は変わらず，**URL 欄と履歴だけ**が書き換わった．
-- 戻るボタンを押すと，実行した順と逆に URL が戻った．
+- URL は変わったが，**ページの再読み込みは起きなかった**（画面はそのまま）．
+- 戻るボタンを押すと，URL が1つずつ前に戻った．
+- 第2引数のページタイトルは，タブの表示には反映されなかった（スライドのとおり，現状では無視される）．
 
-## 気づいたこと
-- URL 欄が `/bbs/get/1` になっている状態で**再読み込み**すると，サーバに `/bbs/get/1` のページが無いので表示できない（Cannot GET）．
-- スライド29ページのとおり，SPA で URL を使えるようにするには，**その URL にアクセスされたときに HTML を返す仕組み**がサーバ側にも必要になる．
+### 気づいたこと
+URL が `/bbs/get/3` の状態でブラウザの**再読み込み**をすると，`Cannot GET /bbs/get/3`（404）になった．
+pushState はブラウザの URL 欄を書き換えるだけで，サーバには `/bbs/get/3` を表示する処理が無いためである．
+
+スライド29ページの「SPA と URL」にあるとおり，URL で直接アクセスできるようにするには，
+1. Rest API とは別に，その URL で HTML を返す仕組みをサーバに作る
+2. 最初のページから操作した場合も，URL を直接開いた場合も，同じように使えるようにする
+
+必要がある．
