@@ -1,5 +1,5 @@
 "use strict";
-// 最終レポート：データ管理Webアプリ（ゲームコレクション・読書記録・課題管理）
+// 最終レポート：データ管理Webアプリ（ゲームコレクション・漫画コレクション・課題管理）
 const express = require("express");
 const app = express();
 
@@ -114,72 +114,72 @@ app.get("/game/delete/:number", (req, res) => {
 });
 
 // ---------------------------------------------------------------
-// システム2：読書記録（/book）
+// システム2：漫画コレクション（/manga）
 // ---------------------------------------------------------------
-let book = [
-  { id:1, title:"吾輩は猫である", author:"夏目漱石", pages:560, status:"読了", memo:"猫の目線で人間を観察するのが面白い" },
-  { id:2, title:"人間失格", author:"太宰治", pages:192, status:"読書中", memo:"" },
-  { id:3, title:"銀河鉄道の夜", author:"宮沢賢治", pages:300, status:"未読", memo:"" },
-  { id:4, title:"羅生門・鼻", author:"芥川龍之介", pages:208, status:"読了", memo:"短いのですぐ読めた" },
+let manga = [
+  { id:1, title:"ONE PIECE", author:"尾田栄一郎", volumes:105, status:"読書中", memo:"仲間との冒険が熱い" },
+  { id:2, title:"鬼滅の刃", author:"吾峠呼世晴", volumes:23, status:"読了", memo:"全巻そろえて一気に読んだ" },
+  { id:3, title:"SPY×FAMILY", author:"遠藤達哉", volumes:10, status:"読書中", memo:"" },
+  { id:4, title:"ハイキュー!!", author:"古舘春一", volumes:0, status:"未読", memo:"これから読みたい" },
 ];
 
 // 一覧表示
-app.get("/book", (req, res) => {
-  res.render('book/list', { data: book });
+app.get("/manga", (req, res) => {
+  res.render('manga/list', { data: manga });
 });
 
 // 新規登録画面へ
-app.get("/book/create", (req, res) => {
-  res.redirect('/public/book/new.html');
+app.get("/manga/create", (req, res) => {
+  res.redirect('/public/manga/new.html');
 });
 
 // 詳細表示
-app.get("/book/:number", (req, res) => {
+app.get("/manga/:number", (req, res) => {
   const number = req.params.number;
-  if( !isValidNumber( book, number ) ) return notFound( res, '/book' );
-  res.render('book/detail', { id: number, data: book[ number ] });
+  if( !isValidNumber( manga, number ) ) return notFound( res, '/manga' );
+  res.render('manga/detail', { id: number, data: manga[ number ] });
 });
 
 // 新規登録処理
-app.post("/book", (req, res) => {
-  book.push({
-    id: nextId( book ),
+app.post("/manga", (req, res) => {
+  manga.push({
+    id: nextId( manga ),
     title: req.body.title,
     author: req.body.author,
-    pages: Number( req.body.pages ),
+    volumes: Number( req.body.volumes ),
     status: req.body.status,
     memo: req.body.memo,
   });
-  res.render('book/list', { data: book });
+  res.render('manga/list', { data: manga });
 });
 
 // 編集画面
-app.get("/book/edit/:number", (req, res) => {
+app.get("/manga/edit/:number", (req, res) => {
   const number = req.params.number;
-  if( !isValidNumber( book, number ) ) return notFound( res, '/book' );
-  res.render('book/edit', { id: number, data: book[ number ] });
+  if( !isValidNumber( manga, number ) ) return notFound( res, '/manga' );
+  res.render('manga/edit', { id: number, data: manga[ number ] });
 });
 
 // 更新処理
-app.post("/book/update/:number", (req, res) => {
+app.post("/manga/update/:number", (req, res) => {
   const number = req.params.number;
-  if( isValidNumber( book, number ) ) {
-    book[number].title = req.body.title;
-    book[number].author = req.body.author;
-    book[number].pages = Number( req.body.pages );
-    book[number].status = req.body.status;
-    book[number].memo = req.body.memo;
+  if( isValidNumber( manga, number ) ) {
+    manga[number].title = req.body.title;
+    manga[number].author = req.body.author;
+    manga[number].volumes = Number( req.body.volumes );
+    manga[number].status = req.body.status;
+    manga[number].memo = req.body.memo;
   }
-  res.redirect('/book');
+  res.redirect('/manga');
 });
 
 // 削除処理
-app.get("/book/delete/:number", (req, res) => {
+app.get("/manga/delete/:number", (req, res) => {
   const number = req.params.number;
-  if( isValidNumber( book, number ) ) {
-    book.splice( number, 1 );
+  if( isValidNumber( manga, number ) ) {
+    manga.splice( number, 1 );
   }
-  res.redirect('/book');
+  res.redirect('/manga');
 });
 
 // ---------------------------------------------------------------

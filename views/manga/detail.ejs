@@ -11,14 +11,14 @@
   <table>
     <tr><th>項目</th><th>データ</th></tr>
     <tr><td>ID</td><td><%= data.id %></td></tr>
-    <tr><td>書名</td><td><%= data.title %></td></tr>
-    <tr><td>著者</td><td><%= data.author %></td></tr>
-    <tr><td>ページ数</td><td><%= data.pages %></td></tr>
+    <tr><td>作品名</td><td><%= data.title %></td></tr>
+    <tr><td>作者</td><td><%= data.author %></td></tr>
+    <tr><td>持っている巻数</td><td><%= data.volumes %>巻</td></tr>
     <tr><td>読書状況</td><td><%= data.status %></td></tr>
     <tr><td>感想メモ</td><td><%= data.memo %></td></tr>
   </table>
-  <a class="button" href="/book/edit/<%= id %>">編集</a>
-  <a class="button danger" href="/book/delete/<%= id %>">削除</a>
-  <a class="button gray" href="/book">一覧に戻る</a>
+  <a class="button" href="/manga/edit/<%= id %>">編集</a>
+  <a class="button danger" href="/manga/delete/<%= id %>">削除</a>
+  <a class="button gray" href="/manga">一覧に戻る</a>
 </body>
 </html>

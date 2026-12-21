@@ -8,14 +8,14 @@
 <body>
   <div class="menu"><a href="/">トップ</a></div>
   <h2><%= data.title %>の編集</h2>
-  <form action="/book/update/<%= id %>" method="POST">
+  <form action="/manga/update/<%= id %>" method="POST">
     <p><label class="title">ID</label><%= data.id %></p>
-    <p><label class="title" for="title">書名</label>
+    <p><label class="title" for="title">作品名</label>
        <input type="text" name="title" id="title" value="<%= data.title %>" required></p>
-    <p><label class="title" for="author">著者</label>
+    <p><label class="title" for="author">作者</label>
        <input type="text" name="author" id="author" value="<%= data.author %>" required></p>
-    <p><label class="title" for="pages">ページ数</label>
-       <input type="number" name="pages" id="pages" value="<%= data.pages %>" min="1" required></p>
+    <p><label class="title" for="volumes">持っている巻数</label>
+       <input type="number" name="volumes" id="volumes" value="<%= data.volumes %>" min="0" required></p>
     <p><span class="title">読書状況</span>
       <% for( let s of ['未読', '読書中', '読了'] ) { %>
         <input type="radio" name="status" id="status_<%= s %>" value="<%= s %>" <%= data.status == s ? 'checked' : '' %> required>
@@ -25,7 +25,7 @@
     <p><label for="memo">感想メモ</label><br>
        <textarea name="memo" id="memo" rows="4"><%= data.memo %></textarea></p>
     <input class="button" type="submit" value="更新">
-    <a class="button gray" href="/book/<%= id %>">キャンセル</a>
+    <a class="button gray" href="/manga/<%= id %>">キャンセル</a>
   </form>
 </body>
 </html>

@@ -3,7 +3,7 @@
 ### タスクリスト
 
 - [x] 開発者向けドキュメントの作業
-  - [x] 対象とするシステムの決定（ゲームコレクション・読書記録・課題管理） :thinking:
+  - [x] 対象とするシステムの決定（ゲームコレクション・漫画コレクション・課題管理） :thinking:
   - [x] データ構造の決定 :thinking:
   - [x] ページ構造の検討 :thinking:
   - [x] ページ遷移の検討 :thinking:
@@ -17,7 +17,7 @@
   - [x] リソース名ごとの機能の詳細 :writing_hand:
 - [x] プログラムの作成と動作確認
   - [x] ゲームコレクション（/game）のCRUD :computer:
-  - [x] 読書記録（/book）のCRUD :computer:
+  - [x] 漫画コレクション（/manga）のCRUD :computer:
   - [x] 課題管理（/task）のCRUD :computer:
   - [x] すべてのJSファイルの先頭に `"use strict";` があるか確認 :mag:
   - [x] GitHubに登録 :rocket:
