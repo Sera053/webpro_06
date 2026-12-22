@@ -26,7 +26,7 @@
 
 ```javascript
 let task = [
-  { id:1, subject:"Webプログラミング", title:"最終レポート", deadline:"2027-01-20", done:"未提出" },
+  { id:1, subject:"Webプログラミング", title:"最終レポート", deadline:"2026-12-26", done:"未提出" },
   ...
 ];
 ```

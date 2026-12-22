@@ -186,9 +186,9 @@ app.get("/manga/delete/:number", (req, res) => {
 // システム3：課題管理（/task）
 // ---------------------------------------------------------------
 let task = [
-  { id:1, subject:"Webプログラミング", title:"最終レポート", deadline:"2027-01-20", done:"未提出" },
-  { id:2, subject:"英語", title:"単語テストの準備", deadline:"2027-01-10", done:"未提出" },
-  { id:3, subject:"線形代数", title:"演習問題 第5章", deadline:"2026-12-20", done:"提出済み" },
+  { id:1, subject:"Webプログラミング", title:"最終レポート", deadline:"2026-12-26", done:"未提出" },
+  { id:2, subject:"アジャイルワーク", title:"最終課題レポート", deadline:"2026-12-22", done:"提出済み" },
+  { id:3, subject:"英語理解", title:"単語テスト 第10回", deadline:"2026-12-21", done:"提出済み" },
 ];
 
 // 一覧表示
